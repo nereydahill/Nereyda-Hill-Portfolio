@@ -13,10 +13,14 @@ Players shoot handheld blasters at a board of IR targets. The blaster sends a co
 - Counts good and bad packets and keeps a debug buffer of pulse widths for tuning in the debugger
 
 **Enclosures** ([`cad/`](cad/))
+- Measured the finished boards and designed everything to fit them
 - Two-piece blaster shell and trigger slider (SolidWorks, plus STEP and STL)
 - Controller case lid and bottom, and the targets
 - All 3D-printed
 
+**Integration and testing**
+- Put the system together, ran the firmware on the hardware, and tested and debugged it until the blasters, targets, and scoreboard worked together
+
 ## Team hardware
 
-The blaster PCB and main game board were designed by the team in KiCad (schematics in [`../../assets/schematics/`](../../assets/schematics/)): 16 MHz crystal, LDO regulator, MOSFET-driven TSAL6100 IR LED, LM4890 speaker amp, and 8 TSOP38238 targets multiplexed through CD74HC4067 analog muxes.
+The blaster PCB and main game board were designed by my teammates in KiCad (schematics in [`../../assets/schematics/`](../../assets/schematics/)): 16 MHz crystal, LDO regulator, MOSFET-driven TSAL6100 IR LED, LM4890 speaker amp, and 8 TSOP38238 targets multiplexed through CD74HC4067 analog muxes.

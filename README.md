@@ -6,7 +6,7 @@ ECE student at UT Austin (Dec 2027). I design PCBs, write embedded firmware, and
 
 | Project | What's here | My part |
 |---|---|---|
-| [Battle Blast – IR shooting game](projects/battle-blast/) | IR receiver firmware (C), blaster + enclosure CAD (SolidWorks / STEP / STL) | IR packet decoder, blaster shell, trigger, controller case, targets (team of 4) |
+| [Battle Blast – IR shooting game](projects/battle-blast/) | IR receiver firmware (C), blaster + enclosure CAD (SolidWorks / STEP / STL) | IR packet decoder, all enclosures, integration and testing (team of 4) |
 | [Handheld adventure game (MSPM0)](projects/mspm0-adventure-game/) | Game source code (C) | All the game code |
 | [Analog signal generator PCB](projects/signal-generator-pcb/) | KiCad schematic + layout | Solo |
 | [Pulse oximeter board](projects/pulse-oximeter/) | KiCad schematic + layout | IEEE PES project I mentored students through |

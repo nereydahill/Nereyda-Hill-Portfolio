@@ -56,15 +56,16 @@
         <strong>What I built</strong>
         <ul>
           <li><strong>IR receiver firmware.</strong> I wrote the packet decoder on the main board. It times each IR edge with a hardware timer and decodes a leader, 2 player-ID bits, and a parity bit. The TSOP receiver shortens bursts when the signal is weak, so I decode bits from burst + gap (which stays steady) instead of the gap alone. That fixed a lot of missed shots. <a href="projects/battle-blast/firmware/IRReceiver.c">See the code</a>.</li>
-          <li><strong>Blaster enclosure.</strong> I modeled the two-piece blaster shell and trigger slider in SolidWorks and 3D-printed them, along with the controller case and targets.</li>
+          <li><strong>Enclosures.</strong> I measured the finished boards and designed the two-piece blaster shell, trigger slider, controller case, and targets in SolidWorks so everything fit, then 3D-printed them.</li>
+          <li><strong>Integration and testing.</strong> I put the system together, ran the firmware on the hardware, and tested and debugged it until the blasters, targets, and scoreboard worked together.</li>
         </ul>
       </div>
-      <p><strong>Team:</strong> Jose Ramirez, Roy Monsivais, Noe Pena, and me. The team designed the blaster and controller PCBs together, with an MSPM0 microcontroller, a 16 MHz crystal, an LDO regulator, a MOSFET-driven TSAL6100 IR LED, an LM4890 speaker amp, and 8 TSOP38238 targets multiplexed through CD74HC4067 analog muxes.</p>
+      <p><strong>Team:</strong> Jose Ramirez, Roy Monsivais, Noe Pena, and me. My teammates designed the blaster and controller PCBs, with an MSPM0 microcontroller, a 16 MHz crystal, an LDO regulator, a MOSFET-driven TSAL6100 IR LED, an LM4890 speaker amp, and 8 TSOP38238 targets multiplexed through CD74HC4067 analog muxes.</p>
       <div class="gallery">
         <figure><img src="assets/img/blaster-cad-v3.png" alt="Blaster enclosure concept, outside and inside view"><figcaption>Blaster enclosure: outside, and inside with the PCB and trigger</figcaption></figure>
         <figure><img src="assets/img/blaster-penspring-trigger.png" alt="Trigger slider mechanism at rest and pulled"><figcaption>Trigger slider: at rest vs. pulled (spring return, presses the switch)</figcaption></figure>
-        <figure><img src="assets/img/blaster-3d.png" alt="Blaster PCB 3D render"><figcaption>Blaster PCB (team design), KiCad 3D render</figcaption></figure>
-        <figure><img src="assets/img/controller-3d.png" alt="Main controller PCB 3D render"><figcaption>Main game board (team design)</figcaption></figure>
+        <figure><img src="assets/img/blaster-3d.png" alt="Blaster PCB 3D render"><figcaption>Blaster PCB (designed by teammates), KiCad 3D render</figcaption></figure>
+        <figure><img src="assets/img/controller-3d.png" alt="Main controller PCB 3D render"><figcaption>Main game board (designed by teammates)</figcaption></figure>
       </div>
       <div class="gallery one"><figure><img class="wide" src="assets/img/battleblast-enclosures.png" alt="3D printed parts: blaster half, controller case and lid, target"><figcaption>Printed parts I modeled: blaster half, controller case and lid, target</figcaption></figure></div>
       <div class="files">
