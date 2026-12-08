@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nereyda Hill | Engineering Portfolio</title>
+  <meta name="description" content="Hardware, embedded and PCB projects by Nereyda Hill, Electrical and Computer Engineering at UT Austin.">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="name" href="#">Nereyda Hill</a>
+    <nav>
+      <a href="#projects">Projects</a>
+      <a href="#more">More</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <h1>Nereyda Hill</h1>
+    <p class="role">Electrical &amp; Computer Engineering · UT Austin · Class of Dec 2027</p>
+    <p>I like building things you can hold: PCBs, embedded firmware, and the 3D-printed parts that hold them together. This page shows the boards I've designed, the code I've written, and the CAD I've modeled. On team projects I point out which parts were mine.</p>
+    <div class="links">
+      <a class="primary" href="#projects">See projects</a>
+      <a href="https://github.com/nih323">GitHub</a>
+      <a href="https://www.linkedin.com/in/nereyda-hill/">LinkedIn</a>
+    </div>
+  </section>
+
+  <div class="skills">
+    <div><h3>Hardware</h3><p>Analog circuit design, PCB design (KiCad), signal conditioning, data converters, soldering, scopes and logic analyzers</p></div>
+    <div><h3>Embedded</h3><p>C/C++, ARM Cortex-M (MSPM0G3507), bare-metal drivers, timers and interrupts, SPI/UART, Assembly</p></div>
+    <div><h3>Mechanical</h3><p>SolidWorks, SolidWorks Flow Simulation, 3D printing (Bambu Lab, LulzBot, Cura)</p></div>
+    <div><h3>Software</h3><p>Python, MATLAB, LabVIEW, Verilog, Git, TI Code Composer Studio</p></div>
+  </div>
+
+  <section id="projects">
+    <h2>Projects</h2>
+    <p class="sub">Newest first.</p>
+
+    <!-- Battle Blast -->
+    <article class="project" id="battle-blast">
+      <header>
+        <h3>Battle Blast: Multiplayer IR Shooting Game <span class="badge team">Team of 4</span></h3>
+        <span class="when">Nov – Dec 2026 · ECE 445L</span>
+      </header>
+      <div class="tags"><span>MSPM0G3507</span><span>KiCad</span><span>SolidWorks</span><span>IR comms</span><span>C</span><span>3D printing</span></div>
+      <p>A laser-tag style game. Players shoot handheld blasters at a board full of IR targets. The blaster sends a coded 38 kHz IR burst, the targets decode who hit them, and the main board keeps score and plays sound.</p>
+      <div class="mine">
+        <strong>What I built</strong>
+        <ul>
+          <li><strong>IR receiver firmware.</strong> I wrote the packet decoder on the main board. It times each IR edge with a hardware timer and decodes a leader, 2 player-ID bits, and a parity bit. The TSOP receiver shortens bursts when the signal is weak, so I decode bits from burst + gap (which stays steady) instead of the gap alone. That fixed a lot of missed shots. <a href="projects/battle-blast/firmware/IRReceiver.c">See the code</a>.</li>
+          <li><strong>Blaster enclosure.</strong> I modeled the two-piece blaster shell and trigger slider in SolidWorks and 3D-printed them, along with the controller case and targets.</li>
+        </ul>
+      </div>
+      <p><strong>Team:</strong> Jose Ramirez, Roy Monsivais, Noe Pena, and me. The team designed the blaster and controller PCBs together, with an MSPM0 microcontroller, a 16 MHz crystal, an LDO regulator, a MOSFET-driven TSAL6100 IR LED, an LM4890 speaker amp, and 8 TSOP38238 targets multiplexed through CD74HC4067 analog muxes.</p>
+      <div class="gallery">
+        <figure><img src="assets/img/blaster-cad-v3.png" alt="Blaster enclosure concept, outside and inside view"><figcaption>Blaster enclosure: outside, and inside with the PCB and trigger</figcaption></figure>
+        <figure><img src="assets/img/blaster-penspring-trigger.png" alt="Trigger slider mechanism at rest and pulled"><figcaption>Trigger slider: at rest vs. pulled (spring return, presses the switch)</figcaption></figure>
+        <figure><img src="assets/img/blaster-3d.png" alt="Blaster PCB 3D render"><figcaption>Blaster PCB (team design), KiCad 3D render</figcaption></figure>
+        <figure><img src="assets/img/controller-3d.png" alt="Main controller PCB 3D render"><figcaption>Main game board (team design)</figcaption></figure>
+      </div>
+      <div class="gallery one"><figure><img class="wide" src="assets/img/battleblast-enclosures.png" alt="3D printed parts: blaster half, controller case and lid, target"><figcaption>Printed parts I modeled: blaster half, controller case and lid, target</figcaption></figure></div>
+      <div class="files">
+        <a href="projects/battle-blast/">Project folder</a>
+        <a href="projects/battle-blast/cad/">CAD files (SLDPRT / STEP / STL)</a>
+        <a href="assets/schematics/blaster-schematic.pdf">Blaster schematic (PDF)</a>
+      </div>
+    </article>
+
+    <!-- Drone -->
+    <article class="project" id="drone">
+      <header>
+        <h3>Autonomous Aerial Delivery Drone <span class="badge dev">In development</span></h3>
+        <span class="when">2026 – present · Sponsored by Texas Instruments</span>
+      </header>
+      <div class="tags"><span>Project lead</span><span>Drones</span><span>Embedded</span><span>Power</span><span>Navigation</span></div>
+      <p>A TI-sponsored team project building a drone that can deliver a small payload on its own. The system covers the airframe, power, payload release, an emergency stop, comms, navigation, and simulation.</p>
+      <div class="mine">
+        <strong>My role</strong>
+        <p>I'm the project lead. I set the schedule, run team meetings, keep our requirements, bill of materials, and design reviews on track, and work on the path-planning side.</p>
+      </div>
+      <p>This one isn't finished yet. I'll add photos and results as we build it.</p>
+      <div class="files"><a href="https://github.com/nih323/I10-Texas-Instruments-Aerial-Drone">Project repo</a></div>
+    </article>
+
+    <!-- MSPM0 game -->
+    <article class="project" id="game">
+      <header>
+        <h3>Handheld Adventure Game on a Cortex-M0+ <span class="badge solo">Solo</span></h3>
+        <span class="when">Fall 2025 · ECE 319K</span>
+      </header>
+      <div class="tags"><span>MSPM0G3507</span><span>ARM Cortex-M0+</span><span>C</span><span>ST7735 LCD</span><span>DAC audio</span></div>
+      <p>A Pokémon-inspired adventure game running bare-metal on a TI MSPM0 board with a 160×128 color LCD, buttons, and DAC sound. You walk through grass, fire, and ice dungeons, run into wild creatures, and battle them. It has a main menu, a settings screen where you can switch between English and Spanish, a status bar, and sound effects.</p>
+      <div class="mine">
+        <strong>What I built</strong>
+        <ul>
+          <li>All of the game code: the tile-map dungeons, player movement and walk animation, battle system, menus, and status bar</li>
+          <li>Redrawing only the tiles under a moving sprite, so the screen doesn't flicker on a slow SPI display</li>
+          <li>A 30 Hz timer interrupt that runs the game loop, plus button input and DAC sound playback</li>
+          <li>Converting the sprite and tile art into bitmaps the LCD can draw</li>
+        </ul>
+      </div>
+      <div class="gallery one"><figure><img class="wide" src="assets/img/game-sprites.png" alt="Game sprites and grass, fire and ice tiles"><figcaption>Sprites and tiles for the grass, fire, and ice dungeons</figcaption></figure></div>
+      <div class="files"><a href="projects/mspm0-adventure-game/">Source code</a></div>
+    </article>
+
+    <!-- Signal generator -->
+    <article class="project" id="siggen">
+      <header>
+        <h3>Analog Signal Generator PCB <span class="badge solo">Solo</span></h3>
+        <span class="when">Oct 2026 · ECE 445L</span>
+      </header>
+      <div class="tags"><span>KiCad</span><span>Mixed-signal</span><span>AD5541 16-bit DAC</span><span>AD823 op-amp</span><span>LP2950 LDO</span></div>
+      <p>A mixed-signal board for an MSPM0 microcontroller. A 16-bit AD5541 SPI DAC drives an AD823 op-amp buffer to make clean analog waveforms. An LM4041 sets the reference voltage and an LP2950-3.3 LDO powers the board from USB or a 3.7 V battery. It also has an LCD, mode buttons, and test points so you can probe signals with a logic analyzer.</p>
+      <div class="gallery">
+        <figure><img src="assets/img/siggen-3d.png" alt="Signal generator PCB 3D render"><figcaption>KiCad 3D render</figcaption></figure>
+      </div>
+      <div class="files">
+        <a href="assets/schematics/siggen-schematic.pdf">Schematic (PDF)</a>
+        <a href="projects/signal-generator-pcb/kicad/">KiCad files</a>
+      </div>
+    </article>
+
+    <!-- Pulse ox -->
+    <article class="project" id="pulseox">
+      <header>
+        <h3>Pulse Oximeter Board</h3>
+        <span class="when">KiCad</span>
+      </header>
+      <div class="tags"><span>KiCad</span><span>ESP32</span><span>MAX30102</span><span>I²C</span></div>
+      <p>A carrier PCB that connects an ESP32 dev board to a MAX30102 optical heart-rate and SpO₂ sensor and an LCD, with separate 5 V and 3.3 V rails.</p>
+      <div class="gallery">
+        <figure><img src="assets/img/pulseox-3d.png" alt="Pulse oximeter PCB 3D render"><figcaption>KiCad 3D render</figcaption></figure>
+      </div>
+      <div class="files">
+        <a href="assets/schematics/pulseox-schematic.pdf">Schematic (PDF)</a>
+        <a href="projects/pulse-oximeter/kicad/">KiCad files</a>
+      </div>
+    </article>
+
+    <!-- ECG -->
+    <article class="project" id="ecg">
+      <header>
+        <h3>Portable ECG <span class="badge team">Team of 3</span></h3>
+        <span class="when">Sep – Nov 2024 · BME 214L</span>
+      </header>
+      <div class="tags"><span>Analog design</span><span>AD620 in-amp</span><span>OP07C filters</span><span>PCB</span><span>Soldering</span><span>LabVIEW</span></div>
+      <p>A battery-powered ECG on a custom PCB. An AD620 instrumentation amp gives a gain of about 250, then OP07C active high-pass and low-pass filters (about 0.47 Hz and 36 Hz) cut baseline drift and noise. A voltage follower makes a mid-supply reference so the whole circuit runs off one 9 V battery. We read the signal into LabVIEW to show the heartbeat trace.</p>
+      <div class="mine">
+        <strong>What I did</strong>
+        <p>Picked the resistor and capacitor values for the filters, hand-soldered every part on the PCB, and tested it. Built with Kyler Smith and Stanislav Shevkoplyas.</p>
+      </div>
+      <div class="gallery">
+        <figure><img src="assets/img/ecg-pcb-soldered.png" alt="Soldered ECG PCB front and back"><figcaption>The soldered board, front and back</figcaption></figure>
+        <figure><img src="assets/img/ecg-filter-design.png" alt="Filter and amplifier component values"><figcaption>Filter and amplifier design</figcaption></figure>
+        <figure><img src="assets/img/ecg-labview-trace.png" alt="LabVIEW ECG trace"><figcaption>Heartbeat trace in LabVIEW</figcaption></figure>
+      </div>
+    </article>
+
+    <!-- Carotid -->
+    <article class="project" id="carotid">
+      <header>
+        <h3>Carotid Artery Flow Simulation</h3>
+        <span class="when">Fall 2024 · BME 214L</span>
+      </header>
+      <div class="tags"><span>SolidWorks</span><span>Flow Simulation</span><span>CFD</span></div>
+      <p>I modeled a bifurcated carotid artery in SolidWorks, then added blockages of different diameters and lengths and ran flow simulations on each one. I compared pressure and mass flow rate at the blockage and in both branches to see how the size of a blockage changes flow. That ties to stroke risk.</p>
+      <div class="gallery">
+        <figure><img src="assets/img/carotid-flow.png" alt="Carotid artery flow simulation result"><figcaption>Flow simulation through a blocked branch</figcaption></figure>
+        <figure><img src="assets/img/carotid-flow-sim-2.png" alt="Carotid artery model in SolidWorks Flow Simulation"><figcaption>Velocity plot in SolidWorks Flow Simulation</figcaption></figure>
+      </div>
+    </article>
+  </section>
+
+  <section id="more">
+    <h2>More</h2>
+    <p class="sub">Smaller builds, coursework, and leadership.</p>
+    <div class="small-grid">
+      <article class="project">
+        <h3>RSLK2 Robot <span class="badge team">Team of 4</span></h3>
+        <div class="tags"><span>MSPM0</span><span>PWM motors</span><span>Encoders</span><span>SPI DAC</span></div>
+        <p>A small robot with PWM-driven DC motors, tachometer feedback, and bump switches, plus a remote control link that sends tones from a speaker to a microphone sampled by the ADC. ECE 445L, Oct – Nov 2026.</p>
+      </article>
+      <article class="project">
+        <h3>WiFi Alarm Clock and DAC Music Player</h3>
+        <div class="tags"><span>ESP8266</span><span>MCP4921 DAC</span><span>LM4890 amp</span></div>
+        <p>An internet-connected alarm clock using an ESP8266, and a music player that plays songs through an SPI DAC and an audio amp. ECE 445L labs, built with a partner.</p>
+      </article>
+      <article class="project">
+        <h3>UT Turtle Pond Simulation <span class="badge team">Team of 6</span></h3>
+        <div class="tags"><span>Python</span><span>Simulation</span></div>
+        <p>Python simulation of soil contamination at UT's Turtle Pond and how it affects the turtles living there.</p>
+        <div class="gallery one"><figure><img class="wide" src="assets/img/turtle-sim.gif" alt="Turtle pond simulation animation"></figure></div>
+      </article>
+      <article class="project">
+        <h3>IEEE Power &amp; Energy Society, Project Manager</h3>
+        <div class="tags"><span>Leadership</span></div>
+        <p>Brought an inactive UT chapter back to life, growing it from 0 to 30+ active members in one semester. I run officer meetings, plan projects and workshops, and keep timelines on track.</p>
+      </article>
+    </div>
+  </section>
+
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <p><strong>Nereyda Hill</strong> · Looking for Summer 2027 hardware, embedded, and robotics internships.</p>
+    <p><a href="https://www.linkedin.com/in/nereyda-hill/">LinkedIn</a> · <a href="https://github.com/nih323">GitHub</a></p>
+  </div>
+</footer>
+
+</body>
+</html>
